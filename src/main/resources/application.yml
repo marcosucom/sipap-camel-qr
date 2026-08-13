@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: sipap-camel-qr
+  main:
+    banner-mode: "off"
+
+server:
+  port: 8081
+
+logging:
+  level:
+    py.com.sipap: INFO
+    org.apache.camel: WARN
+    org.springframework: WARN
+
+# Configuración del mediador SIPAP
+sipap:
+  productores:
+    # false desactiva los productores timer (se usa en las pruebas)
+    habilitado: true
