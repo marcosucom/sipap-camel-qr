@@ -1,0 +1,188 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="sipap-eip-flujo" name="Mediador SIPAP - Patrones EIP">
+    <mxGraphModel dx="1262" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="780" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Titulo -->
+        <mxCell id="titulo" value="Mediador SIPAP - Flujo de integración con patrones EIP (Apache Camel)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="10" width="700" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Productores (Message Producer) -->
+        <mxCell id="p1" value="productor-itau&#xa;timer · 4 s&#xa;QR ITAU dinámico" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="productor-atlas&#xa;timer · 5 s&#xa;QR ATLAS estático" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="40" y="170" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" value="productor-familiar&#xa;timer · 6 s&#xa;QR FAMILIAR dinámico" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="40" y="280" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" value="productor-invalidos&#xa;timer · 8 s&#xa;QR inválidos de prueba" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="40" y="390" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Canal de entrada -->
+        <mxCell id="entrada" value="direct:sipap-in&#xa;Message Channel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="330" y="195" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Wire Tap -->
+        <mxCell id="auditoria" value="direct:auditoria&#xa;Wire Tap" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="650" y="30" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Message Translator -->
+        <mxCell id="parseo" value="direct:parseo&#xa;Message Translator&#xa;(TLV → Transferencia)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="650" y="195" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Dead Letter Channel -->
+        <mxCell id="rechazados" value="direct:rechazados&#xa;Dead Letter Channel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="650" y="500" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Message Filter -->
+        <mxCell id="validacion" value="direct:validacion&#xa;Message Filter" style="shape=process;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="920" y="195" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Content-Based Router -->
+        <mxCell id="enrutador" value="Content-Based Router&#xa;header: codigo_entidad" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="185" width="200" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Consumidores simulados -->
+        <mxCell id="itau" value="direct:itau&#xa;Consumidor ITAU (0015)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="40" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="atlas" value="direct:atlas&#xa;Consumidor ATLAS (0007)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="195" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="familiar" value="direct:familiar&#xa;Consumidor FAMILIAR (0020)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="350" width="190" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Resultado -->
+        <mxCell id="resultado" value="direct:resultado&#xa;Formateador común&#xa;(JSON)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1730" y="195" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Conexiones: productores -> entrada -->
+        <mxCell id="e1" value="QR TLV" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="p1" target="entrada">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="QR TLV" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="p2" target="entrada">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="QR TLV" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="p3" target="entrada">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="QR TLV" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="p4" target="entrada">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Entrada -> Parseo (canal principal) y Entrada -> Wire Tap -->
+        <mxCell id="e5" value="canal principal" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="entrada" target="parseo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="copia del mensaje" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;strokeColor=#9673a6;" edge="1" parent="1" source="entrada" target="auditoria">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Parseo -> Validacion; Parseo -> Rechazados (Dead Letter) -->
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="parseo" target="validacion">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="QrTlvException" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;strokeColor=#b85450;fontColor=#b85450;" edge="1" parent="1" source="parseo" target="rechazados">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Validacion -> Router; Validacion -> Rechazados -->
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="validacion" target="enrutador">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="inválido" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;strokeColor=#d79b00;fontColor=#d79b00;" edge="1" parent="1" source="validacion" target="rechazados">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Router -> Consumidores -->
+        <mxCell id="e11" value="0015" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="enrutador" target="itau">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="0007" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="enrutador" target="atlas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="0020" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="enrutador" target="familiar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="sin consumidor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;strokeColor=#d79b00;fontColor=#d79b00;" edge="1" parent="1" source="enrutador" target="rechazados">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Consumidores -> Resultado; Rechazados -> Resultado -->
+        <mxCell id="e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="itau" target="resultado">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="atlas" target="resultado">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="familiar" target="resultado">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="ResultadoTransferencia" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="rechazados" target="resultado">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Leyenda -->
+        <mxCell id="leg" value="Leyenda" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="520" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lg1" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="70" y="550" width="40" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lt1" value="Message Channel / Message Translator" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="120" y="552" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="lg2" value="" style="shape=process;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="70" y="590" width="40" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lt2" value="Message Filter" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="120" y="592" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="lg3" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="70" y="630" width="40" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lt3" value="Content-Based Router" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="120" y="632" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="lg4" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="70" y="670" width="40" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lt4" value="Message Producer (timer:)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="120" y="672" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="lg5" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="470" y="550" width="40" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lt5" value="Message Consumer (direct:banco)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="520" y="552" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="lg6" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="470" y="590" width="40" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lt6" value="Wire Tap (línea punteada)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="520" y="592" width="250" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="lg7" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="470" y="630" width="40" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lt7" value="Dead Letter Channel (naranja)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="520" y="632" width="250" height="26" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

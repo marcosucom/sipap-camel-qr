@@ -43,6 +43,9 @@ productores (por ejemplo, en pruebas), fijar `sipap.productores.habilitado=false
 
 ## Arquitectura del flujo
 
+> **Diagrama editable (notación EIP para draw.io):** abrir [`diagrama-flujo-EIP.drawio`](diagrama-flujo-EIP.drawio)
+> en [draw.io](https://app.diagrams.net). A continuación el mismo flujo en Mermaid:
+
 ```mermaid
 flowchart LR
     subgraph PRODUCTORES [Productores simulados timer:]
@@ -231,5 +234,6 @@ src/main/java/py/com/sipap
 └── route/                         # RouteBuilder: canales y patrones EIP
 src/main/resources/application.yml # Configuración (puerto 8081, flag de productores)
 src/test/java/py/com/sipap/        # Parser, integración y contexto
+diagrama-flujo-EIP.drawio          # Diagrama del flujo en notación EIP (draw.io)
 evidencia-ejecucion.log            # Log UTF-8 de una ejecución real del mediador
 ```
