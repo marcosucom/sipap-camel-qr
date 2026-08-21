@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  artemis:
+    image: apache/activemq-artemis:2.39.0
+    container_name: sipap-artemis
+    ports:
+      - "61616:61616"
+      - "61613:61613"
+      - "5672:5672"
+      - "8161:8161"
+    environment:
+      - ARTEMIS_USER=admin
+      - ARTEMIS_PASSWORD=admin
+      - ARTEMIS_NAME=sipap-artemis
+      - ARTEMIS_STATIC_ACCEPTORS=tcp://0.0.0.0:61616?protocols=CORE,AMQP;anycastPrefix=jms.queue.
+      - ARTEMIS_STATIC_ACCEPTORS_STOMP=tcp://0.0.0.0:61613?protocols=STOMP;anycastPrefix=jms.queue.
+    volumes:
+      - ./docker/artemis/etc-override:/var/lib/artemis/etc-override
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8161/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped

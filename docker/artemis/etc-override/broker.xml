@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration xmlns="urn:activemq"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:schemaLocation="urn:activemq /schema/artemis-configuration.xsd">
+
+    <core xmlns="urn:activemq:core">
+
+        <name>sipap-artemis</name>
+
+        <acceptors>
+            <acceptor name="core">tcp://0.0.0.0:61616?protocols=CORE,AMQP;anycastPrefix=jms.queue.</acceptor>
+            <acceptor name="stomp">tcp://0.0.0.0:61613?protocols=STOMP;anycastPrefix=jms.queue.</acceptor>
+        </acceptors>
+
+        <addresses>
+            <address name="sipap.entrada">
+                <queue name="sipap.entrada"/>
+            </address>
+            <address name="sipap.banco.itau">
+                <queue name="sipap.banco.itau"/>
+            </address>
+            <address name="sipap.banco.atlas">
+                <queue name="sipap.banco.atlas"/>
+            </address>
+            <address name="sipap.banco.familiar">
+                <queue name="sipap.banco.familiar"/>
+            </address>
+            <address name="sipap.auditoria">
+                <queue name="sipap.auditoria"/>
+            </address>
+            <address name="sipap.resultado">
+                <queue name="sipap.resultado"/>
+            </address>
+        </addresses>
+
+        <security-settings>
+            <security-setting match="#">
+                <permission type="createNonDurableQueue" roles="admin"/>
+                <permission type="deleteNonDurableQueue" roles="admin"/>
+                <permission type="createDurableQueue" roles="admin"/>
+                <permission type="deleteDurableQueue" roles="admin"/>
+                <permission type="consume" roles="admin"/>
+                <permission type="browse" roles="admin"/>
+                <permission type="send" roles="admin"/>
+            </security-setting>
+        </security-settings>
+
+    </core>
+
+</configuration>

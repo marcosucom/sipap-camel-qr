@@ -3,6 +3,11 @@ spring:
     name: sipap-camel-qr
   main:
     banner-mode: "off"
+  artemis:
+    mode: native
+    broker-url: tcp://localhost:61616
+    user: admin
+    password: admin
 
 server:
   port: 8081
@@ -18,3 +23,15 @@ sipap:
   productores:
     # false desactiva los productores timer (se usa en las pruebas)
     habilitado: true
+  broker:
+    cola-entrada: sipap.entrada
+    cola-itau: sipap.banco.itau
+    cola-atlas: sipap.banco.atlas
+    cola-familiar: sipap.banco.familiar
+    cola-auditoria: sipap.auditoria
+    cola-resultado: sipap.resultado
+  mock:
+    banco-url: http://localhost:9999
+    banco-port: 9999
+  idempotencia:
+    ttl-minutes: 60

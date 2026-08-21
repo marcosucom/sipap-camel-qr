@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: sipap-camel-qr
+  main:
+    banner-mode: "off"
+    allow-bean-definition-overriding: true
+  artemis:
+    mode: native
+    broker-url: tcp://localhost:61616
+    user: admin
+    password: admin
+
+server:
+  port: 8081
+
+logging:
+  level:
+    py.com.sipap: INFO
+    org.apache.camel: WARN
+    org.springframework: WARN
+
+sipap:
+  productores:
+    habilitado: false
+  broker:
+    habilitado: false
+    cola-entrada: sipap.entrada
+    cola-itau: sipap.banco.itau
+    cola-atlas: sipap.banco.atlas
+    cola-familiar: sipap.banco.familiar
+    cola-auditoria: sipap.auditoria
+    cola-resultado: sipap.resultado
+  mock:
+    habilitado: false
+    banco-url: http://localhost:9999
+    banco-port: 9999
+  idempotencia:
+    ttl-minutes: 60
