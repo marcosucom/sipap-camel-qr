@@ -1,8 +1,7 @@
 package py.com.sipap.route;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
 import org.apache.camel.builder.RouteBuilder;
+import org.apache.camel.model.dataformat.JsonLibrary;
 import org.springframework.stereotype.Component;
 import py.com.sipap.dto.TransferenciaRequest;
 
@@ -26,8 +25,9 @@ public class RestApiRoute extends RouteBuilder {
 
         from("direct:procesar-transferencia")
                 .routeId("rest-api-entrada")
-                .unmarshal().json(com.fasterxml.jackson.databind.ObjectMapper.class, TransferenciaRequest.class)
+                .unmarshal().json(JsonLibrary.Jackson, TransferenciaRequest.class)
                 .process("validarRequestProcessor")
-                .to("direct:pipeline-principal");
+                .to("direct:pipeline-principal")
+                .marshal().json(JsonLibrary.Jackson);
     }
 }

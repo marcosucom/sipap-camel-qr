@@ -24,11 +24,17 @@ public class SipapConfig {
     @Value("${spring.artemis.broker-url:tcp://localhost:61616}")
     private String brokerUrl;
 
+    @Value("${spring.artemis.user:admin}")
+    private String brokerUser;
+
+    @Value("${spring.artemis.password:admin}")
+    private String brokerPassword;
+
     @Bean
     @ConditionalOnProperty(name = "sipap.broker.habilitado", havingValue = "true", matchIfMissing = true)
     public ConnectionFactory connectionFactory() {
         LOG.info("Configurando ConnectionFactory JMS hacia {}", brokerUrl);
-        ActiveMQConnectionFactory cf = new ActiveMQConnectionFactory(brokerUrl);
+        ActiveMQConnectionFactory cf = new ActiveMQConnectionFactory(brokerUrl, brokerUser, brokerPassword);
         CachingConnectionFactory cachingConnectionFactory = new CachingConnectionFactory(cf);
         cachingConnectionFactory.setSessionCacheSize(10);
         return cachingConnectionFactory;

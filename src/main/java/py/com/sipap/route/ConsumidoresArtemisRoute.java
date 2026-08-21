@@ -38,7 +38,7 @@ public class ConsumidoresArtemisRoute extends RouteBuilder {
 
         from("jms:queue:sipap.auditoria")
                 .routeId("consumidor-auditoria-jms")
-                .unmarshal().json(com.fasterxml.jackson.databind.ObjectMapper.class, Transferencia.class)
+                .unmarshal().json(JsonLibrary.Jackson, Transferencia.class)
                 .process(auditoriaStoreProcessor)
                 .log(LoggingLevel.INFO,
                         "AUDITORIA JMS | ${body.idTransaccion} | transferencia registrada en store");
@@ -47,7 +47,7 @@ public class ConsumidoresArtemisRoute extends RouteBuilder {
     private void consumidorBanco(String cola, String routeId, String nombre, String codigoBanco) {
         from(cola)
                 .routeId(routeId)
-                .unmarshal().json(com.fasterxml.jackson.databind.ObjectMapper.class, Transferencia.class)
+                .unmarshal().json(JsonLibrary.Jackson, Transferencia.class)
                 .log(LoggingLevel.INFO,
                         "CONSUMIDOR [" + nombre + "] | ${body.idTransaccion} | mensaje recibido de Artemis")
                 .process(exchange -> {

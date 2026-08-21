@@ -1,5 +1,6 @@
 package py.com.sipap.route;
 
+import org.apache.camel.ExchangePattern;
 import org.apache.camel.LoggingLevel;
 import org.apache.camel.builder.RouteBuilder;
 import org.apache.camel.model.dataformat.JsonLibrary;
@@ -31,6 +32,7 @@ public class ArtemisRoute extends RouteBuilder {
                 .marshal().json(JsonLibrary.Jackson, Transferencia.class)
                 .log(LoggingLevel.INFO,
                         "ARTEMIS PUBLICANDO | ${exchangeProperty[idTransaccion]} | cola: " + colaEntrada)
+                .setExchangePattern(ExchangePattern.InOnly)
                 .to("jms:queue:" + colaEntrada)
                 .wireTap("jms:queue:" + colaAuditoria)
                 .log(LoggingLevel.INFO,
